@@ -1,0 +1,34 @@
+:root{color-scheme:dark;--paper:#fff6e5;--gold:#f4d4a0;--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;color:var(--paper);background:#061826;font:16px/1.55 system-ui,-apple-system,sans-serif;display:flex;flex-direction:column}
+body:before{content:"";z-index:-1;position:fixed;inset:0;background:linear-gradient(90deg,#061624 1%,#071927ed 17%,#0b203073 55%,#0b223935 90%),linear-gradient(0deg,#041321fa 0%,#06192723 35%,#071a2824 73%,#041423b5),url(/north.jpg) right 42%/86% auto no-repeat}
+header,footer,main{width:min(86%,1280px);margin-inline:auto}
+header,footer,.brand,.write,.choices,.actions{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:12px}
+header{padding-block:clamp(21px,4.2vh,54px)}
+button,a{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}button{background:none;border:0;padding:0}a:focus-visible,button:focus-visible{outline:3px solid #ffdf9c;outline-offset:5px}
+.brand{font:600 22px var(--serif);letter-spacing:.14em;gap:11px}.brand svg,.tag{color:var(--gold)}
+.write{font-size:14px;gap:9px;border:1px solid #fff5e24a;border-radius:40px;padding:10px 19px;background:#0618263d}
+.write:hover,.choices button:hover{border-color:var(--gold)}
+main{flex:1;display:grid;grid-template-columns:1.28fr 1fr;grid-template-rows:auto min-content;align-content:center;align-items:center;gap:15px 3vw}
+.copy{padding-left:3vw}
+h1{font:500 clamp(38px,4.5vw,76px)/1.37 var(--serif);margin:27px 0;letter-spacing:.02em}h1 span{color:var(--gold)}
+.tag{font-size:13px;letter-spacing:.21em;margin:0;display:flex;align-items:center;gap:18px}.tag:before{content:"";width:34px;height:1px;background:#f2c77e}
+.story{line-height:1.95;font-size:clamp(16px,1.2vw,20px);margin:0;color:#f2f3f1;letter-spacing:.03em}
+.choices{margin-top:clamp(26px,4.9vh,56px);gap:12px}.choices button{border-radius:99px;border:1px solid #fef6e847;background:#06253282;min-height:50px;padding:0 23px;font-weight:550}.choices button[aria-pressed=true]{color:#332510;background:#ffe7be;border-color:#ffe7be}.choices small{font-size:12px;margin-left:7px;opacity:.78;font-variant-numeric:tabular-nums}
+.movie{width:min(38vh,100%,452px);aspect-ratio:9/16;position:relative;justify-self:center;border-radius:22px;background:#160f0a;box-shadow:0 30px 90px #030c16a3,0 0 0 1px #ffe1bb73;isolation:isolate}
+video{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
+#play{position:absolute;inset:0;width:100%;display:grid;place-content:end center;padding-bottom:20%;border-radius:inherit;background:linear-gradient(transparent 59%,#190b0361)}
+#play[hidden]{display:none}#play svg{width:68px;height:68px;padding:20px;border-radius:50%;color:#381d12;background:#fff3dfef;box-shadow:0 5px 32px #15080059;transition:transform .24s}
+#play:hover svg{transform:scale(1.06)}
+.actions{grid-column:2;justify-content:center;gap:17px;font-size:13px;color:#fff7e7}.actions span{width:1px;height:11px;background:#ffffff61}.actions button,.actions a{padding-block:5px}.actions button:hover,.actions a:hover{color:var(--gold)}
+footer{font-size:12px;color:#c3cbd0;padding:27px 0;letter-spacing:.06em}
+@media(max-width:800px){header,footer,main{width:90%}.copy{padding:0}h1{font-size:4.85vw}.story{font-size:14px}.choices button{padding:0 15px}}
+@media(max-width:670px){
+body:before{background:linear-gradient(#0617268a,#051625b0 50%,#051523ed),url(/north.jpg) center/cover}
+header{padding:17px 0}.brand{font-size:18px;gap:6px}.brand svg{width:25px}.write{font-size:12px;padding:8px 12px}
+main{display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center;padding:12px 0}
+.tag{display:none}h1{font-size:clamp(21px,6.3vw,34px);margin:0 0 12px}h1 br{display:none}.story{font-size:14px;line-height:1.6}.choices{margin:16px auto 4px;justify-content:center;gap:8px}.choices button{font-size:14px;min-height:42px;padding:0 18px}
+.movie{width:min(77vw,31svh,350px);min-width:214px;border-radius:16px}#play svg{width:58px;height:58px;padding:16px}
+footer{flex-direction:column;justify-content:center;gap:3px;font-size:11px;padding:14px 0 24px}}

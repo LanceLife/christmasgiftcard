@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>来自北极的冬夜</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff0cd;background:#071c2b url("ARCTIC_IMAGE") center 56%/cover fixed;min-height:100svh;font:16px/1.75 system-ui}body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#011527d9,transparent 87%),linear-gradient(#021c3240,transparent 58%,#00162da8);z-index:-1}main{display:flex;min-height:100svh;flex-direction:column;justify-content:space-between;padding:5vh 8vw}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font:18px serif;letter-spacing:5px}article{max-width:440px;padding:50px 0;text-shadow:0 2px 12px #021625}h1{font:500 clamp(32px,4vw,56px)/1.35 serif;overflow-wrap:anywhere;margin:0 0 25px}p{white-space:pre-line;overflow-wrap:anywhere;font:20px/1.9 serif;margin:0 0 25px;color:#fff}button,a{cursor:pointer;color:inherit;border:1px solid #fff6;background:#051c3166;backdrop-filter:blur(14px);border-radius:30px;padding:12px 21px;font:14px system-ui;text-decoration:none}button:hover,a:hover{background:#315064}#open{color:#112b38;background:#fbe7c0;padding:16px 34px;border:0}#letter{animation:show 1s ease-out}small{color:#fff;font:14px system-ui}i{position:fixed;pointer-events:none;top:-12px;border-radius:100%;background:white;opacity:.58;animation:fall linear infinite;z-index:-1}@keyframes fall{to{transform:translate(30px,104vh)}}@keyframes show{from{transform:translateY(12px);opacity:0}}@media(max-width:680px){main{padding:32px 7vw}body:before{background:#031a3085}p{font-size:18px}}@media(prefers-reduced-motion:reduce){i{display:none}#letter{animation:none}}
+article{max-width:560px;overflow-wrap:anywhere}#words{white-space:pre-line;line-height:1.85}article:has(#letter[hidden]):before{content:'✧';display:grid;place-items:center;width:164px;height:102px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);background:linear-gradient(32deg,transparent 49%,#c7aa78 50%,transparent 51%) left top/50% 54% no-repeat,linear-gradient(-32deg,transparent 49%,#c7aa78 50%,transparent 51%) right top/50% 54% no-repeat,radial-gradient(circle,#a84936 15px,transparent 16px),#f7ebd2;color:#ffeabd;font-size:24px;border-radius:5px;transform:rotate(-5deg);margin:20px 4px 30px}button{min-height:44px}</style>
+<main><header>✦ 北极来信<button id="music">开启配乐</button></header>
+<article><h1>DEAR_NAME</h1><button id="open">拆开这封信</button><div id="letter" hidden><p id="words">LETTER_BODY</p><button id="listen" hidden>听这封信</button> <button id="reset">收起</button></div></article>
+<footer><small id="info" role="status">来自北极的冬夜</small></footer></main>
+<audio loop preload="none" src="WINTER_AUDIO"></audio>
+<script>
+const $=id=>document.getElementById(id),audio=document.querySelector('audio'),voice=window.speechSynthesis
+for(let n=0;n<85;n++){let i=document.createElement('i'),size=1+Math.random()*3;i.style.cssText='width:'+size+'px;height:'+size+'px;left:'+Math.random()*98+'%;animation-duration:'+(6+Math.random()*11)+'s;animation-delay:-'+Math.random()*18+'s';document.body.append(i)}
+audio.volume=.28
+function play(){audio.play().catch(()=>$('info').textContent='未能播放配乐，请点击开启配乐')}
+audio.onplay=()=>$('music').textContent='关闭配乐'
+audio.onpause=()=>$('music').textContent='开启配乐'
+$('music').onclick=()=>audio.paused?play():audio.pause()
+$('open').onclick=()=>{$('letter').hidden=false;$('open').hidden=true;play()}
+let active
+function done(){active=null;audio.volume=.28;$('listen').textContent='听这封信';$('info').textContent='来自北极的冬夜'}
+function stop(){if(active)voice.cancel();done()}
+$('listen').onclick=()=>{
+ if(active){stop();return}
+ let local=voice?.getVoices().find(v=>v.localService&&/^zh[-_]CN/i.test(v.lang))
+ if(!local){$('info').textContent='设备暂未提供本地普通话语音，可阅读文字或播放配乐。';return}
+ const u=new SpeechSynthesisUtterance(document.querySelector('h1').textContent+'。'+$('words').textContent)
+ active=u;u.voice=local;u.lang='zh-CN';u.rate=.92;audio.volume=.1
+ u.onend=()=>{if(active===u)done()};u.onerror=()=>{if(active===u){done();$('info').textContent='朗读失败，请检查设备语音设置。'}}
+ $('listen').textContent='停止朗读';$('info').textContent='使用设备本地语音';voice.speak(u)
+}
+function canRead(){ $('listen').hidden=!voice?.getVoices().some(v=>v.localService&&/^zh[-_]CN/i.test(v.lang)) }
+canRead()
+voice?.addEventListener?.('voiceschanged',canRead)
+$('reset').onclick=()=>{stop();audio.pause();audio.currentTime=0;$('letter').hidden=true;$('open').hidden=false}
+window.onpagehide=()=>{stop();audio.pause()}
+</script></html>
+

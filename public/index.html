@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071926">
+<title>北极来信 · 圣诞视频礼卡</title>
+<meta name="description" content="听圣诞老人念出孩子的名字，讲起他们悄悄做过的好事。看米娅和诺亚的两封来信，或亲手写一张配乐礼卡。">
+<link rel="icon" href="/star.svg">
+<link rel="stylesheet" href="/home.css">
+<script defer src="/home.js"></script>
+</head>
+<body>
+<header><a class="brand" href="/" aria-label="北极来信首页"><svg width="32" height="36" viewBox="0 0 36 40" aria-hidden="true"><path fill="currentColor" d="M18 0 21 16 36 20 21 23 18 40 15 23 0 20 15 16Z"/><path d="M7 9 29 31M7 31 29 9" stroke="currentColor"/></svg>北极来信</a>
+<a class="write" href="/winter.html"><svg width="18" height="15" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2"/><path d="m2 3 8 6 8-6"/></svg>写一张配乐礼卡</a></header>
+<main>
+<section class="copy">
+<p class="tag">圣诞影厅　·　英语原声</p>
+<h1>那件小事，<br>圣诞老人<span>也记得。</span></h1>
+<p class="story" id="story" aria-live="polite">六岁的米娅在睡前给小狗盖好了毯子。<br>这件事，怎么传到了遥远的北极？</p>
+<div class="choices" role="group" aria-label="选择来信">
+<button data-name="mia" aria-pressed="true">给米娅 <small>00:47</small></button>
+<button data-name="noah" aria-pressed="false">给诺亚 <small>00:48</small></button>
+</div>
+</section>
+<section class="movie" aria-label="来信放映">
+<video controls playsinline preload="none" id="movie" aria-label="给米娅的来信" poster="/films/mia.jpg" src="/films/mia.mp4"><track id="words" kind="subtitles" src="/films/mia.vtt" srclang="zh" label="中文"></video>
+<button id="play" hidden aria-label="播放米娅的来信"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path fill="currentColor" d="M8 5Q8 2 11 4L26 13Q29 15 26 17L11 26Q8 28 8 25Z"/></svg></button>
+</section>
+<div class="actions"><button id="subtitle" aria-pressed="false">中文字幕　关</button><span aria-hidden="true"></span><a href="/films/mia.mp4" id="direct">单独打开影片 ↗</a></div>
+</main>
+<footer><span>两封来信均为虚构家庭的定制样片</span><span>写信可制作 21 秒配乐字幕礼卡</span></footer>
+</body></html>

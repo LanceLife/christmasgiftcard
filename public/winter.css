@@ -1,0 +1,83 @@
+:root{--gold:#f9dfab;--paper:#faf6ec;--sky:#091b2a;--ink:#163343;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif}
+body{background:var(--sky);color:var(--paper)}
+body:before{background:linear-gradient(90deg,#061827 0%,#061827ed 26%,#06182733 69%),linear-gradient(0deg,#061827a6,transparent 28%),url(arctic.png) right 63%/75% auto no-repeat,#061827}
+main{width:min(1230px,88%)}
+header{padding:24px 0;border-bottom:1px solid #ffffff27}
+header b{font:600 23px var(--serif);letter-spacing:4px}
+header b:before{content:"✧";color:var(--gold);font:32px serif;vertical-align:middle;margin-right:10px}
+button,a{transition:background .2s,transform .2s;min-height:44px}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #73c9db;outline-offset:3px}
+footer{border-top:1px solid #ffffff26;font-size:13px;color:#c6d8e3;padding:18px 0}
+footer small{font-size:13px}
+h1,h2{font-family:var(--serif)}
+#intro{max-width:680px;padding:6vh 0}
+#intro h1{font-size:clamp(44px,4.7vw,72px);letter-spacing:2px;line-height:1.32;margin:32px 0 18px}
+#intro p{font-size:18px;line-height:1.9;margin:0 0 28px;color:#e5edf1}
+#intro .actions{gap:16px;margin-top:0}
+#intro .actions button{padding:14px 28px}
+#intro .alt{border:1px solid #ffffff65;background:#0c27365c}
+#intro .alt:before{content:'▷';margin-right:10px}
+#occasions{display:flex;gap:24px}
+#occasions button{font-size:16px;padding:4px 1px;border-radius:0;background:transparent;color:#ebeff3;border-bottom:2px solid transparent}
+#occasions button[aria-pressed=true]{color:var(--gold);border-color:currentColor}
+#intro small{display:block;margin-top:26px;letter-spacing:1px}
+#editor,#review{width:100%;max-width:1060px;margin:34px auto;background:#0a2133f5;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,39%);gap:5%;padding:clamp(24px,3vw,46px);align-items:start}
+#editor h2,#review h2{font-size:30px;margin:10px 0 24px}
+#editor form{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+#editor form>*{grid-column:span 2;min-width:0}
+#editor form>label:nth-child(1),#editor form>label:nth-child(2){grid-column:span 1}
+#editor input,#editor select,#editor textarea,#scenes textarea{padding:10px 12px;background:#f9f7ef;border-radius:9px;line-height:1.5;font-size:16px;margin:6px 0 14px}
+#editor label{font-size:14px}
+#editor select{appearance:none;background:#f9f7ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1L7 7L13 1' fill='none' stroke='%23183341'/%3E%3C/svg%3E") right 10px center no-repeat;padding-right:29px}
+#editor aside,#review aside{position:sticky;top:20px;text-align:center;min-width:0}
+#paper{background:linear-gradient(145deg,#fffdf5,#f4e7ce);color:#253e44;padding:32px 28px;border-radius:4px;box-shadow:0 22px 38px #0003;text-align:left;transform:rotate(1deg);margin:18px 0 24px;overflow-wrap:anywhere}
+#paper p{color:inherit;font:18px/2 var(--serif);white-space:pre-line;min-height:190px}
+#paper b{font:600 21px var(--serif)}
+#paper small{color:#825934;letter-spacing:4px;display:block;text-align:right;margin-bottom:30px}
+#paper em{display:block;text-align:right;font:18px var(--serif)}
+#help{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 16px}
+#help button,#rehearse{background:transparent;color:var(--gold);border:1px solid #f9dfab55;padding:6px 12px;font-size:14px}
+#editor .actions,#review .actions{margin-top:14px;gap:8px}
+#review .actions{background:#0a2133;padding:12px 0}
+#review .actions button{font-size:15px;padding:10px 16px}
+#scenes{gap:4px}
+#scenes label{display:grid;grid-template-columns:66px 1fr;align-items:center;font-size:13px;color:#cadce7}
+#scenes textarea{margin:3px 0;min-height:44px;resize:none;padding:8px 10px}
+#scenes label.selected{color:var(--gold)}
+#scenes label.selected textarea{box-shadow:0 0 0 2px #e2b974}
+#scenes textarea[readonly]{background:#ccdae0}
+#review canvas,#sample canvas{width:min(100%,32svh);border-radius:13px;display:block;margin:0 auto 14px;background:#102a3c;box-shadow:0 12px 38px #0004}
+#review aside .actions{justify-content:center;position:static}
+#previewBar{width:90%;accent-color:var(--gold);padding:0;margin:10px auto}
+dialog{border:1px solid #ffffff36;background:#0b2434;color:var(--paper);border-radius:20px;max-width:min(94vw,800px);padding:22px;max-height:94svh}
+dialog::backdrop{background:#010c16cd;backdrop-filter:blur(10px)}
+dialog h2{font-size:23px;margin:0}
+dialog header{padding:0 0 12px;margin-bottom:16px}
+dialog .actions{justify-content:center;margin:12px 0 0}
+#sample{width:470px;text-align:center}
+#sample canvas{width:min(100%,33svh)}
+#envelope{width:790px}
+iframe{border:0;border-radius:12px;width:100%;height:62svh;background:#0a2232}
+
+
+
+#viewer{margin:24px auto;max-width:720px;background:#071c2bed;padding:26px;border-radius:20px;text-align:center}
+#viewer .actions{justify-content:center}
+#viewer video{max-height:54svh}
+#making{margin:auto}
+@media(max-width:880px){body:before{background:linear-gradient(0deg,#061827fa 5%,#061827ba 49%,#06182733 100%),url(arctic.png) center 60%/cover}
+#editor,#review{display:flex;flex-direction:column;gap:22px;margin:16px auto;padding:20px}
+#editor aside,#review aside,#editor>div,#review>div{position:static;width:100%}
+#review aside{order:-1}#review canvas{width:135px}#review .actions{position:static}
+#intro{margin:auto 0 0;padding:22vh 0 6vh}#intro h1{font-size:clamp(31px,7.6vw,46px)}
+#intro p{font-size:16px}#intro .actions button{padding:12px 18px}
+header{padding:15px 0}header b{font-size:18px}#intro .actions{gap:10px}
+#editor form{display:block}#paper{transform:none}#editor h2,#review h2{font-size:25px}
+#scenes label{grid-template-columns:52px 1fr}#occasions{gap:18px}footer{gap:6px}
+dialog{padding:14px}dialog h2{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+h1{white-space:pre-line}#sample button{min-height:44px}#review aside{scroll-margin-top:20px}
+
+header a.alt{padding:8px 16px;font-size:14px}#exportHint{display:block;margin-top:12px}#error:not(:empty){position:sticky;top:10px;z-index:9;margin:0 auto}#review .actions{flex-wrap:wrap}#review .actions button{padding:9px 13px}
