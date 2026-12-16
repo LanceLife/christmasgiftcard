@@ -8,7 +8,7 @@ assert.equal(release.project,'christmasgiftcard');
 assert.match(release.release,/^\d{4}\.\d{2}\.\d{2}\.\d+$/);
 const read=p=>readFileSync('public/'+p,'utf8');
 const clock=x=>x.split(':').reduce((a,n)=>a*60+Number(n),0);
-for(const page of ['index.html','winter.html']){
+for(const page of ['index.html','winter.html','account.html']){
  for(const [,url] of read(page).matchAll(/(?:src|href)="([^"]+)"/g)){
   assert(existsSync('public/'+url.split('?')[0]),url);
  }

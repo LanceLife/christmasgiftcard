@@ -1,0 +1,19 @@
+{
+  "name": "christmasgiftcard",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "esbuild src/account.js --bundle --format=esm --minify --outfile=public/account.js",
+    "check": "node check.mjs",
+    "local": "node --env-file-if-exists=.env.local scripts/local.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1"
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>我的账户 · 北极来信</title>
+  <link rel="icon" href="/star.svg">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/account.css">
+  <script type="module" src="/account.js"></script>
+</head>
+<body class="account-page">
+  <header><a class="brand" href="/">北极来信</a><a class="write" href="/winter.html">写一张配乐礼卡</a></header>
+  <main>
+    <section class="account-panel" aria-labelledby="account-title">
+      <h1 id="account-title">登录</h1>
+      <p id="notice" role="status" aria-live="polite">正在加载账户…</p>
+      <div id="auth" hidden>
+        <form id="email-form">
+          <label id="email-label">邮箱<input id="email" type="email" autocomplete="email" required></label>
+          <label id="password-label">密码<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+          <button class="account-button primary" id="submit" type="submit">登录</button>
+        </form>
+        <div id="auth-actions">
+          <button class="account-button" id="google" type="button" hidden>使用 Google 登录</button>
+          <div class="text-actions">
+            <button id="switch-mode" type="button">创建账户</button>
+            <button id="recover" type="button">忘记密码</button>
+          </div>
+        </div>
+      </div>
+      <div id="member" hidden>
+        <p id="identity"></p>
+        <div id="billing" hidden>
+          <h2>测试订单</h2>
+          <p>测试商品 · USD 9.00 · 不会真实扣款</p>
+          <button class="account-button primary" id="checkout" type="button">开始测试结账</button>
+          <button class="account-button" id="refresh-order" type="button" hidden>刷新订单状态</button>
+          <p id="order-status" role="status"></p>
+        </div>
+        <button id="logout" type="button">退出登录</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
