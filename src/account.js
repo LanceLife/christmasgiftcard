@@ -3,11 +3,11 @@ import { createClient } from '@supabase/supabase-js';
 const get = (id) => document.getElementById(id);
 const notice = get('notice');
 const callback = new URL('/account.html', location.origin).href;
-const returnOrder = new URL(location.href).searchParams.get('order');
 const orderKey = 'northnote-test-order';
 let client;
 let mode = 'login';
 let session;
+let confirmedOrderId;
 
 function setMode(next) {
   mode = next;
@@ -40,8 +40,9 @@ function showSession(current) {
     get('identity').textContent = current.user.email;
     if (get('member').dataset.user !== current.user.id) {
       get('member').dataset.user = current.user.id;
+      confirmedOrderId = null;
       get('order-status').textContent = '';
-      get('checkout').hidden = false;
+      get('checkout').textContent = '开始测试结账';
     }
     get('refresh-order').hidden = !orderId();
   }
@@ -120,6 +121,7 @@ get('logout').onclick = () => run(get('logout'), async () => {
 }, (error) => { notice.textContent = messageFor(error); });
 
 function orderId() {
+  const returnOrder = new URL(location.href).searchParams.get('order');
   const id = returnOrder || (session && localStorage.getItem(orderKey + ':' + session.user.id));
   return /^[a-f0-9-]{36}$/i.test(id || '') ? id : null;
 }
@@ -136,25 +138,36 @@ async function billing(method, id) {
 }
 
 const orderStatus = get('order-status');
+const checkoutButton = get('checkout');
+
+function showOrder(id, status) {
+  const paid = status === 'paid';
+  confirmedOrderId = paid ? id : null;
+  checkoutButton.textContent = paid ? '再做一笔测试付款' : '继续测试结账';
+  orderStatus.textContent = paid ? '测试付款已确认。' : '等待付款确认。若已完成，可稍后刷新。';
+}
+
 async function refreshOrder() {
   const id = orderId();
   if (!id) return;
+  const userId = session.user.id;
   const result = await billing('GET', id);
-  get('checkout').hidden = result.status === 'paid';
-  orderStatus.textContent = result.status === 'paid'
-    ? '测试付款已确认。'
-    : '等待付款确认。若已完成，可稍后刷新。';
+  if (session?.user.id === userId && orderId() === id) showOrder(id, result.status);
 }
 
-get('checkout').onclick = () => run(get('checkout'), async () => {
+checkoutButton.onclick = () => run(checkoutButton, async () => {
   const key = orderKey + ':' + session.user.id;
-  const id = localStorage.getItem(key) || crypto.randomUUID();
+  const previous = orderId();
+  const id = previous && previous !== confirmedOrderId ? previous : crypto.randomUUID();
+  if (id !== previous) {
+    history.replaceState(null, '', callback);
+    showOrder(id, 'pending');
+  }
   localStorage.setItem(key, id);
   get('refresh-order').hidden = false;
   const result = await billing('POST', id);
   if (result.status === 'paid') {
-    get('checkout').hidden = true;
-    orderStatus.textContent = '测试付款已确认。';
+    showOrder(id, result.status);
     return;
   }
   location.assign(result.url);
