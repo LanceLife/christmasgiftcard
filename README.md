@@ -9,3 +9,9 @@
 ## 发布检查
 
 运行 node check.mjs 核对文件引用、可播放媒体和字幕范围。媒体检查需要本机提供 ffprobe。发布仅使用本项目目录，请勿将家庭信息、邮件凭据或内部制作工程放入公开仓库。
+
+## 独立发布流程
+
+本项目专用仓库：`LanceLife/christmasgiftcard`。正式分支 `main`，开发分支 `develop`。Vercel 项目为 `ipc13/christmasgiftcard`，正式网址为 https://christmasgiftcard-seven.vercel.app/ 。
+
+先在 `develop` 修改并运行 `node check.mjs`，推送预览分支；确认预览后再合并 `main`。`/release.json` 用于核对线上是否更新。部署连接和自动更新以平台实际成功记录为准。不得连接或推送到作品集仓库。
