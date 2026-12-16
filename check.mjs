@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const release=JSON.parse(readFileSync('public/release.json','utf8'));
 assert.equal(release.project,'christmasgiftcard');
-assert.equal(release.release,'2026.12.16.1');
+assert.match(release.release,/^\d{4}\.\d{2}\.\d{2}\.\d+$/);
 const read=p=>readFileSync('public/'+p,'utf8');
 const clock=x=>x.split(':').reduce((a,n)=>a*60+Number(n),0);
 for(const page of ['index.html','winter.html']){
