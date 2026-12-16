@@ -3,7 +3,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/winter", "destination": "/winter.html" }
+    { "source": "/winter", "destination": "/winter.html" },
+    { "source": "/login", "destination": "/account.html" },
+    { "source": "/register", "destination": "/account.html" },
+    { "source": "/forgot-password", "destination": "/account.html" },
+    { "source": "/auth/confirm", "destination": "/account.html" }
   ],
   "headers": [
     {"source": "/(.*)", "headers": [

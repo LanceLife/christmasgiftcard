@@ -16,7 +16,11 @@ createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
   if (path === '/api/config') return config(req, res);
   if (path === '/api/billing') return billing(req, res);
-  const target = resolve(directory, '.' + (path === '/' ? '/index.html' : path === '/winter' ? '/winter.html' : path));
+  const routes = {
+    '/': '/index.html', '/winter': '/winter.html', '/login': '/account.html',
+    '/register': '/account.html', '/forgot-password': '/account.html', '/auth/confirm': '/account.html',
+  };
+  const target = resolve(directory, '.' + (routes[path] || path));
   try {
     if (!target.startsWith(directory + sep) || !(await stat(target)).isFile()) throw new Error('Not found');
     res.setHeader('Content-Type', types[extname(target)] || 'application/octet-stream');

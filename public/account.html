@@ -4,31 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>我的账户 · 北极来信</title>
+  <meta name="robots" content="noindex">
+  <title>账户 · White House Studio</title>
   <link rel="icon" href="/star.svg">
   <link rel="stylesheet" href="/home.css">
   <link rel="stylesheet" href="/account.css">
   <script type="module" src="/account.js"></script>
 </head>
 <body class="account-page">
-  <header><a class="brand" href="/">北极来信</a><a class="write" href="/winter.html">写一张配乐礼卡</a></header>
+  <header>
+    <a class="brand studio-brand" href="/">White House Studio</a>
+    <a class="write" href="/winter.html">写一张配乐礼卡</a>
+  </header>
   <main>
+    <section class="account-intro" aria-label="北极来信">
+      <p class="intro-label">北极来信</p>
+      <p class="intro-title" lang="en">Welcome to<br>Santa’s Workshop</p>
+      <p class="intro-copy">把一封来自北极的信，送给你在乎的人。</p>
+    </section>
     <section class="account-panel" aria-labelledby="account-title">
       <h1 id="account-title">登录</h1>
       <p id="notice" role="status" aria-live="polite">正在加载账户…</p>
       <div id="auth" hidden>
+        <nav id="account-nav" class="account-nav" aria-label="账户入口">
+          <a id="login-link" href="/login">登录</a>
+          <a id="register-link" href="/register">注册</a>
+        </nav>
         <form id="email-form">
           <label id="email-label">邮箱<input id="email" type="email" autocomplete="email" required></label>
           <label id="password-label">密码<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
           <button class="account-button primary" id="submit" type="submit">登录</button>
         </form>
         <div id="auth-actions">
-          <button class="account-button" id="google" type="button" hidden>使用 Google 登录</button>
+          <div id="google-action" hidden>
+            <p class="section-divider"><span>或</span></p>
+            <button class="account-button" id="google" type="button">使用 Google 登录</button>
+          </div>
           <div class="text-actions">
-            <button id="switch-mode" type="button">创建账户</button>
-            <button id="recover" type="button">忘记密码</button>
+            <a id="back-to-login" href="/login" hidden>返回登录</a>
+            <a id="recover" href="/forgot-password">忘记密码？</a>
           </div>
         </div>
+      </div>
+      <div id="email-action" hidden>
+        <button class="account-button primary" id="verify-email" type="button" hidden>确认邮箱</button>
+        <div class="text-actions"><a href="/login">返回登录</a></div>
       </div>
       <div id="member" hidden>
         <p id="identity"></p>

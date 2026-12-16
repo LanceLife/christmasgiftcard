@@ -8,9 +8,10 @@ assert.equal(release.project,'christmasgiftcard');
 assert.match(release.release,/^\d{4}\.\d{2}\.\d{2}\.\d+$/);
 const read=p=>readFileSync('public/'+p,'utf8');
 const clock=x=>x.split(':').reduce((a,n)=>a*60+Number(n),0);
+const routes = new Set(['/login','/register','/forgot-password','/auth/confirm']);
 for(const page of ['index.html','winter.html','account.html']){
  for(const [,url] of read(page).matchAll(/(?:src|href)="([^"]+)"/g)){
-  assert(existsSync('public/'+url.split('?')[0]),url);
+  assert(routes.has(url)||existsSync('public/'+url.split('?')[0]),url);
  }
 }
 for(const name of ['mia','noah']){

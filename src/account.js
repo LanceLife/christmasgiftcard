@@ -3,9 +3,20 @@ import { createClient } from '@supabase/supabase-js';
 const get = (id) => document.getElementById(id);
 const notice = get('notice');
 const callback = new URL('/account.html', location.origin).href;
+const pathMode = {
+  '/register': 'signup',
+  '/forgot-password': 'recover',
+  '/auth/confirm': 'emailAction',
+};
+const path = location.pathname;
+const emailRedirect = new URL('/auth/confirm', location.origin).href;
+const actionParams = new URLSearchParams(location.hash.slice(1));
+const emailAction = path === '/auth/confirm' ? actionParams.get('action') : null;
+const tokenHash = emailAction ? actionParams.get('token_hash') : null;
 const orderKey = 'northnote-test-order';
 let client;
-let mode = 'login';
+let mode = pathMode[path] || 'login';
+let googleEnabled = false;
 let session;
 let confirmedOrderId;
 
@@ -13,29 +24,39 @@ function setMode(next) {
   mode = next;
   const titles = {
     login: '登录',
-    signup: '创建账户',
-    recover: '发送密码重置邮件',
-    reset: '保存新密码',
+    signup: '创建账号',
+    recover: '找回密码',
+    reset: '设置新密码',
+    emailAction: emailAction === 'recovery' ? '重设密码' : '确认邮箱',
   };
   get('account-title').textContent = titles[next];
-  get('submit').textContent = titles[next];
+  get('submit').textContent = next === 'recover' ? '发送重置邮件' : next === 'reset' ? '保存新密码' : titles[next];
   get('email-label').hidden = next === 'reset';
   get('email').required = next !== 'reset';
   get('password-label').hidden = next === 'recover';
   get('password').required = next !== 'recover';
   get('password').value = '';
   get('password').autocomplete = next === 'login' ? 'current-password' : 'new-password';
-  get('switch-mode').textContent = next === 'login' ? '创建账户' : '返回登录';
+  const entry = next === 'login' || next === 'signup';
+  get('account-nav').hidden = !entry;
+  for (const [id, selected] of [['login-link', next === 'login'], ['register-link', next === 'signup']]) {
+    if (selected) get(id).setAttribute('aria-current', 'page');
+    else get(id).removeAttribute('aria-current');
+  }
+  get('google-action').hidden = !entry || !googleEnabled;
   get('recover').hidden = next !== 'login';
+  get('back-to-login').hidden = next !== 'recover';
   get('auth-actions').hidden = next === 'reset';
-  notice.textContent = '';
+  notice.textContent = next === 'recover' ? '输入你的邮箱，我们会发一封密码重置邮件。' : '';
 }
 
 function showSession(current) {
   session = current;
-  get('auth').hidden = Boolean(current) && mode !== 'reset';
-  get('member').hidden = !current || mode === 'reset';
-  if (current && mode !== 'reset') {
+  const emailLanding = mode === 'emailAction';
+  get('email-action').hidden = !emailLanding;
+  get('auth').hidden = emailLanding || (Boolean(current) && mode !== 'reset');
+  get('member').hidden = emailLanding || !current || mode === 'reset';
+  if (current && mode !== 'reset' && !emailLanding) {
     get('account-title').textContent = '我的账户';
     get('identity').textContent = current.user.email;
     if (get('member').dataset.user !== current.user.id) {
@@ -71,9 +92,6 @@ async function run(button, action, onError) {
   }
 }
 
-get('switch-mode').onclick = () => setMode(mode === 'login' ? 'signup' : 'login');
-get('recover').onclick = () => setMode('recover');
-
 get('email-form').onsubmit = (event) => {
   event.preventDefault();
   void run(get('submit'), async () => {
@@ -82,9 +100,9 @@ get('email-form').onsubmit = (event) => {
     const currentMode = mode;
     let result;
     if (currentMode === 'signup') {
-      result = await client.auth.signUp({ email, password, options: { emailRedirectTo: callback } });
+      result = await client.auth.signUp({ email, password, options: { emailRedirectTo: emailRedirect } });
     } else if (currentMode === 'recover') {
-      result = await client.auth.resetPasswordForEmail(email, { redirectTo: callback });
+      result = await client.auth.resetPasswordForEmail(email, { redirectTo: emailRedirect });
     } else if (currentMode === 'reset') {
       result = await client.auth.updateUser({ password });
     } else {
@@ -108,7 +126,8 @@ get('email-form').onsubmit = (event) => {
 
 get('google').onclick = () => run(get('google'), async () => {
   const { error } = await client.auth.signInWithOAuth({
-    provider: 'google', options: { redirectTo: callback },
+    provider: 'google',
+    options: { redirectTo: callback, queryParams: { prompt: 'select_account' } },
   });
   if (error) throw error;
 }, (error) => { notice.textContent = messageFor(error); });
@@ -177,27 +196,55 @@ get('refresh-order').onclick = () => run(get('refresh-order'), refreshOrder, () 
   orderStatus.textContent = '暂时无法查询订单。';
 });
 
+function prepareEmailConfirmation() {
+  const verify = get('verify-email');
+  const type = emailAction === 'confirm' ? 'email' : emailAction === 'recovery' ? 'recovery' : null;
+  if (!type || !tokenHash) {
+    notice.textContent = '这个链接缺少验证信息。请回到登录页重新申请。';
+    return;
+  }
+  verify.hidden = false;
+  verify.textContent = type === 'recovery' ? '继续重设密码' : '确认我的邮箱';
+  notice.textContent = type === 'recovery'
+    ? '确认后，你就可以为 White House Studio 设置新密码。'
+    : '确认这个邮箱，即可登录 White House Studio。';
+  verify.onclick = () => run(verify, async () => {
+    const { data, error } = await client.auth.verifyOtp({ type, token_hash: tokenHash });
+    if (error || !data.session) throw error || new Error('email session missing');
+    history.replaceState(null, '', callback);
+    setMode(type === 'recovery' ? 'reset' : 'login');
+    showSession(data.session);
+    notice.textContent = type === 'recovery' ? '请输入你的新密码。' : '邮箱已确认。';
+    if (type === 'recovery') get('password').focus();
+  }, (error) => { notice.textContent = messageFor(error); });
+}
+
 async function init() {
   const response = await fetch('/api/config');
   if (!response.ok) throw new Error('configuration unavailable');
   const config = await response.json();
   client = createClient(config.url, config.publishableKey, {
-    auth: { flowType: 'pkce', storageKey: 'northnote-auth' },
+    auth: { flowType: 'pkce', storageKey: 'northnote-auth', detectSessionInUrl: !emailAction },
   });
-  get('google').hidden = !config.google;
+  googleEnabled = config.google;
   get('billing').hidden = !config.payment;
   const query = new URL(location.href);
-  const oauthFailed = query.searchParams.has('error') || new URLSearchParams(query.hash.slice(1)).has('error');
-  notice.textContent = oauthFailed ? '登录链接无效，或授权已取消。请重新登录。' : '';
+  const oauthFailed = query.searchParams.has('error') || actionParams.has('error');
+  const legacyCallback = path === '/auth/confirm' && query.searchParams.has('code');
+  setMode(legacyCallback ? 'login' : mode);
+  if (oauthFailed) notice.textContent = '登录链接无效，或授权已取消。请重新登录。';
   client.auth.onAuthStateChange((event, current) => {
-    if (event === 'PASSWORD_RECOVERY') setMode('reset');
+    if (event === 'PASSWORD_RECOVERY' && !emailAction) setMode('reset');
     showSession(current);
-    if (current && config.payment && orderId() && ['INITIAL_SESSION', 'SIGNED_IN'].includes(event)) {
+    if (current && mode !== 'emailAction' && config.payment && orderId() && ['INITIAL_SESSION', 'SIGNED_IN'].includes(event)) {
       setTimeout(() => refreshOrder().catch(() => { orderStatus.textContent = '暂时无法查询订单。'; }), 0);
     }
   });
   const { error } = await client.auth.getSession();
-  if (error) {
+  if (mode === 'emailAction') {
+    showSession(null);
+    prepareEmailConfirmation();
+  } else if (error) {
     showSession(null);
     notice.textContent = '登录链接已失效或在其他浏览器打开，请重新申请。';
   }
