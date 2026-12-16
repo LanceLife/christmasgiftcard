@@ -38,6 +38,11 @@ function showSession(current) {
   if (current && mode !== 'reset') {
     get('account-title').textContent = '我的账户';
     get('identity').textContent = current.user.email;
+    if (get('member').dataset.user !== current.user.id) {
+      get('member').dataset.user = current.user.id;
+      get('order-status').textContent = '';
+      get('checkout').hidden = false;
+    }
     get('refresh-order').hidden = !orderId();
   }
 }
@@ -135,6 +140,7 @@ async function refreshOrder() {
   const id = orderId();
   if (!id) return;
   const result = await billing('GET', id);
+  get('checkout').hidden = result.status === 'paid';
   orderStatus.textContent = result.status === 'paid'
     ? '测试付款已确认。'
     : '等待付款确认。若已完成，可稍后刷新。';
@@ -147,6 +153,7 @@ get('checkout').onclick = () => run(get('checkout'), async () => {
   get('refresh-order').hidden = false;
   const result = await billing('POST', id);
   if (result.status === 'paid') {
+    get('checkout').hidden = true;
     orderStatus.textContent = '测试付款已确认。';
     return;
   }
